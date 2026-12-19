@@ -1,0 +1,64 @@
+# 風鈴村人物和戶外照明
+
+## 人物資料
+
+基礎人體、髮型、服飾、眨眼姿態及移動動畫取自 Kasper Olesen 的 [CharacterCreator 輸出資料](https://github.com/kblood/CharacterCreator/tree/e41b9b4368fe923ea2d83e4e635b898ce233d815/output)。[作者的授權說明](https://github.com/kblood/CharacterCreator/blob/master/LICENSE-NOTES.md#generated-files-owner-decision-2026-10-03)將本專案所用的 MakeHuman 系統素材和作者自製動畫列為 CC0 1.0。遊戲只使用這批資料，沒有打包該專案的外掛程式碼。
+
+將下列輸入檔放入同一目錄，再執行 `python3 scripts/bake-people.py /path/to/output`，即可重建 `public/art/people/` 下的 12 個 GLB。遊戲執行時無須 Python 或外部模型服務。
+
+| 輸入 | 用途 |
+| --- | --- |
+| `base_body.glb`、`base_body_anim.glb`、`base_body.joints.json` | 身體遮罩、男女體型、臉部表情、53 個骨架關節、站立及步行奔跑動作 |
+| `hair_short02.glb`、`hair_short04.glb`、`hair_braid01.glb` | 主角與村民髮型 |
+| `clothing_trenchcoat.glb`、`clothing_shirt.glb`、`clothing_jeans.glb` | 外套、襯衣、長褲及外套內層 |
+| `clothing_boots.glb`、`clothing_dress.glb` | 兩種體型的靴子和村民洋裝 |
+
+轉檔時套用臉部與體型參數，調整外套開衩和長度，去掉衣物下方被遮蔽的三角面，重算關節的綁定姿態。只保留移動與待機片段，以及左右眼一起閉合的表情。遊戲在 `src/human.js` 共用頂點與圖像，每名人物有各自的骨架和動作時間。四名村民以兩套人體為基礎，另外調整臉型、服裝、配件、身高及動作。
+
+`src/adventurer.js` 依移動速度混合動作，再套用揮砍、閃避和手腕角度。`src/groom.js` 在髮型上加上髮束。`src/traveler-gear.js` 製作頸巾、肩背帶、腰包、黃銅扣、劍鞘及鋼劍。頭像 `traveler.webp` 取自遊戲人物實拍。當主角模型無法載入時，遊戲使用舊版角色作為備援。
+
+## 材質與光線
+
+[Poly Haven 的 CC0 素材](https://polyhaven.com/en/license)下載後由本站提供。[Meadow](https://polyhaven.com/a/meadow) 的 HDR 環境光放在 `public/art/meadow.hdr`。[Fabric Leather 02](https://polyhaven.com/a/fabric_leather_02) 提供皮革底色與 OpenGL 法線，轉為 `leather-diff.webp` 和 `leather-nor_gl.webp`。
+
+高畫質模式在支援浮點色彩緩衝區的裝置上使用深度緩衝區做環境遮蔽、柔光與近景景深。流暢模式降低解析度，停用陰影、河岸即時倒影和後製。模型和貼圖仍會載入。
+
+# 村莊建築與噴泉素材
+
+村屋、攤位、街燈、木箱、路牌、噴泉和市集陳設皆由 `src/village.js` 以幾何模型建立。建材的底色與法線貼圖取自下列四組 [Poly Haven 的 CC0 素材](https://polyhaven.com/en/license)，可免費使用、修改與隨遊戲散布。
+
+| 素材來源 | 檔名前綴 | 使用位置 |
+| --- | --- | --- |
+| [Rough Wood](https://polyhaven.com/a/rough_wood) | `rough_wood` | 樑柱、門板、百葉窗、攤架、木桶 |
+| [White Plaster Rough 01](https://polyhaven.com/a/white_plaster_rough_01) | `white_plaster_rough_01` | 村屋外牆 |
+| [Granite Wall](https://polyhaven.com/a/granite_wall) | `granite_wall` | 基座砌石、煙囪 |
+| [Rock 01](https://polyhaven.com/a/rock_01) | `rock_01` | 石階、屋瓦、噴泉石雕 |
+
+## 貼圖處理
+
+每組採用 1024 × 1024 的 JPG 原檔，下載位置為 `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/{id}/{id}_{map}_1k.jpg`。其中 `id` 是上表的檔名前綴，`map` 是 `diff` 或 `nor_gl`。使用 `cwebp -q 84` 轉檔，保留原始尺寸。八張 WebP 共約 1.9 MiB，放在 `public/art/buildings/`，遊戲執行時從站內載入。
+
+`src/village-materials.js` 用 sRGB 讀取底色，以線性資料讀取 OpenGL 切線空間法線。材質粗糙度、氧化、雨漬、接縫陰影和噴泉水紋由著色器計算。
+
+# 山谷景觀與素材
+
+`public/art/valley/` 的 16 張 WebP 共約 7.4 MiB，來源為 [Poly Haven 的 CC0 素材](https://polyhaven.com/license)，可免費使用、修改並隨遊戲散布。遊戲從本站讀取檔案，不需要第三方服務或 API 金鑰。
+
+| 素材來源 | 本地檔名前綴 | 原始貼圖與用途 |
+| --- | --- | --- |
+| [Lago d’Isola](https://polyhaven.com/a/lago_disola) | `skyline` | 雪山天際線與天空的曝光映射全景 |
+| [Cobblestone Floor 08](https://polyhaven.com/a/cobblestone_floor_08) | `lane` | 2k 底色、2k 法線與 1k ARM，供廣場、巷道與石橋使用 |
+| [Leafy Grass](https://polyhaven.com/a/leafy_grass) | `floor` | 2k 底色、1k 法線，供林地和草原使用 |
+| [Brown Mud 03](https://polyhaven.com/a/brown_mud_03) | `path` | 1k 底色，供土徑與石路邊緣混合使用 |
+| [Bark Willow 02](https://polyhaven.com/a/bark_willow_02) | `bark` | 1k 底色與法線，供樹幹、枝條與木樁使用 |
+| [Cliff Side](https://polyhaven.com/a/cliff_side) | `cliff` | 1k 底色與法線，供峭壁使用。河面也會取樣法線產生波紋 |
+| [Mossy Rock](https://polyhaven.com/a/mossy_rock) | `stone` | 1k 底色，供苔石與河岸使用 |
+| [Island Tree 01](https://polyhaven.com/a/island_tree_01) | `leaves` | 1k 葉片底色與透明遮罩 |
+| [Fir Tree 01](https://polyhaven.com/a/fir_tree_01) | `twig` | 1k 針葉枝梢底色與透明遮罩 |
+
+## 轉檔與繪製
+
+- 天際線取自 [8192 × 4096 全景原圖](https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/lago_disola.jpg)，透過 `cwebp -q 95 -crop 4432 1360 3760 800` 擷取雪山區域。遠景在圓柱上以鏡像方式銜接，隨時段調色。鏡頭附近的山壁、樹林、瀑布與石橋皆為獨立三維幾何。
+- 地表貼圖的來源格式為 `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/{size}/{id}/{id}_{map}_{size}.jpg`，其中 `id` 為上表來源網址的最後一段，`map` 為 `diff`、`nor_gl` 或 `arm`。底色使用 sRGB，其餘資料以線性值取樣。ARM 的紅、綠通道分別控制石面遮蔽與粗糙度。
+- 枝葉取自 `https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/{id}/{id}_{map}_1k.jpg`，使用 `leaves_diff`、`leaves_alpha`、`twig_diff` 與 `twig_alpha`。樹木形狀、分枝和風動由 `src/world.js` 與 `src/grove.js` 產生。
+- `src/valley.js` 在開啟陰影且支援浮點色彩緩衝區的裝置上，於接近河岸時啟用 512 × 288 平面倒影。其餘情況以隨時間變化的水色、波紋與視角反光呈現水面。
