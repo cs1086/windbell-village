@@ -15,13 +15,17 @@
 
 轉檔時套用臉部與體型參數，調整外套開衩和長度，去掉衣物下方被遮蔽的三角面，重算關節的綁定姿態。只保留移動與待機片段，以及左右眼一起閉合的表情。遊戲在 `src/human.js` 共用頂點與圖像，每名人物有各自的骨架和動作時間。四名村民以兩套人體為基礎，另外調整臉型、服裝、配件、身高及動作。
 
-`src/adventurer.js` 依移動速度混合動作，再套用揮砍、閃避和手腕角度。`src/groom.js` 在髮型上加上髮束。`src/traveler-gear.js` 製作頸巾、肩背帶、腰包、黃銅扣、劍鞘及鋼劍。頭像 `traveler.webp` 取自遊戲人物實拍。當主角模型無法載入時，遊戲使用舊版角色作為備援。
+`src/adventurer.js` 依移動速度混合動作，再套用揮砍、閃避和手腕角度。`src/groom.js` 在髮型上加上髮束。`src/traveler-gear.js` 製作頸巾、肩背帶、腰包、黃銅扣、劍鞘及鋼劍。網站圖示 `traveler.webp` 取自遊戲人物實拍。當主角模型無法載入時，遊戲使用舊版角色作為備援。
 
 ## 材質與光線
 
 [Poly Haven 的 CC0 素材](https://polyhaven.com/en/license)下載後由本站提供。[Meadow](https://polyhaven.com/a/meadow) 的 HDR 環境光放在 `public/art/meadow.hdr`。[Fabric Leather 02](https://polyhaven.com/a/fabric_leather_02) 提供皮革底色與 OpenGL 法線，轉為 `leather-diff.webp` 和 `leather-nor_gl.webp`。
 
 高畫質模式在支援浮點色彩緩衝區的裝置上使用深度緩衝區做環境遮蔽、柔光與近景景深。流暢模式降低解析度，停用陰影、河岸即時倒影和後製。模型和貼圖仍會載入。
+
+## 雙族邊境
+
+選擇種族的背景圖 `art/oath.webp` 為本作以 OpenAI 圖像工具生成的原創插畫。第二步使用遊戲內人物與場景即時預覽。角色頭像由當下的 3D 角色即時拍攝。`src/hero-heritage.js` 和 `src/traveler-gear.js` 在既有骨架上製作獸族外觀和職業裝備，`src/kas.js` 製作灰牙寨建築與烽火，`src/monsters.js` 建立食屍蟲、荒原狼和棘背蛛。
 
 # 村莊建築與噴泉素材
 
