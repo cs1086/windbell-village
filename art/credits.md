@@ -66,3 +66,32 @@
 - 地表貼圖的來源格式為 `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/{size}/{id}/{id}_{map}_{size}.jpg`，其中 `id` 為上表來源網址的最後一段，`map` 為 `diff`、`nor_gl` 或 `arm`。底色使用 sRGB，其餘資料以線性值取樣。ARM 的紅、綠通道分別控制石面遮蔽與粗糙度。
 - 枝葉取自 `https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/{id}/{id}_{map}_1k.jpg`，使用 `leaves_diff`、`leaves_alpha`、`twig_diff` 與 `twig_alpha`。樹木形狀、分枝和風動由 `src/world.js` 與 `src/grove.js` 產生。
 - `src/valley.js` 在開啟陰影且支援浮點色彩緩衝區的裝置上，於接近河岸時啟用 512 × 288 平面倒影。其餘情況以隨時間變化的水色、波紋與視角反光呈現水面。
+
+# 貓哥傳奇 · 邊境原聲
+
+[七首曲子的試聽組曲](https://cs1086.github.io/windbell-village/music/preview.mp3) 長約 66 秒，依序摘錄下列主題。遊戲只在開聲後按需取得個別曲目，試聽檔不會自動下載。
+
+| 出現時機 | 曲名 | 主要音色 | 秒數 |
+| --- | --- | --- | ---: |
+| 風鈴村與埃爾獵場 | 石路晨鐘 | 長笛、豎琴、弦樂 | 70 |
+| 灰牙寨與卡斯獵場 | 炭火未熄 | 法國號、大提琴、皮鼓 | 63 |
+| 赤羽沙海 | 翼下流沙 | 雙簧管、手鼓、豎琴 | 53 |
+| 霜冠冰原 | 浮冰之下 | 小提琴、鐘琴、長笛 | 56 |
+| 迷霧叢林 | 根與微光 | 木琴、單簧管、長笛 | 61 |
+| 一般交戰 | 兩色軍旗 | 跳弓、號角、低音鼓 | 44 |
+| 霜冠巨魔王附近 | 霜冠的重量 | 低弦、銅管、鑼與戰鼓 | 55 |
+
+旋律、和聲、編制與遊戲音效為本作設計。原始樂器演奏取自 Versilian Studios [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/)（CC0），由 Sam Gossner 和 Simon Dalzell 錄製，Elan Hickler / Soundemote 協助剪輯。[錄音版本](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e) 固定在下載腳本。混音規劃參考 [audio-design](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/audio-design/SKILL.md)，瀏覽器音訊參考 [game-audio](https://github.com/PlayableIntelligence/game-creator/blob/main/skills/game-audio/SKILL.md)。遊玩時無需帳號、付費服務或外部合成器。
+
+一般交戰結束約六秒後，音樂會在下一拍淡回原地區。距離存活的巨魔王十五公尺內切換王戰曲，退至二十三公尺外或擊敗牠後解除，避免玩家進退時反覆重播開頭。快速換區時保留最近兩首解碼資料。腳步、風聲、動物、法術以及怪物攻擊提示使用 Web Audio 即時合成，依相機朝向調整左右聲道。
+
+## 重新製作配樂
+
+遊戲發行檔已附 MP3。想改編再輸出時，可在專案根目錄以 Python 3、NumPy、SciPy 和含 libmp3lame 的 FFmpeg 執行下列指令。錄音快取應放在遊戲公開目錄以外。
+
+```sh
+python3 scripts/soundtrack/recordings.py /tmp/knight-samples
+python3 scripts/soundtrack/render.py /tmp/knight-samples public/music ffmpeg
+```
+
+編曲資料在 `scripts/soundtrack/score.py`。壓縮前以約 −18.5 LUFS 為目標，殘響接回小節開頭。改編時同步核對 `src/score.js` 的速度和試聽版。
