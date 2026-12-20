@@ -7,14 +7,21 @@
   <link rel="preload" as="image" href="./art/oath.webp">
   <title>貓哥傳奇</title>
   <link rel="icon" href="./art/traveler.webp">
-  <style>body{background:#1e373b;margin:0;overflow:hidden}#arrival{z-index:2;letter-spacing:.3em;color:#ffe4ac;text-align:center;background:linear-gradient(#0c141b6e,#0a141be6),url(art/valley/skyline.webp) 54%/cover,#182127;place-content:center;font:20px Songti TC,serif;display:grid;position:fixed;inset:0}#arrival h1{text-shadow:0 3px 12px #080b10;margin:0 0 24px;font-size:40px;font-weight:500;animation:1.2s ease-in-out infinite alternate breathe}#arrival progress{appearance:none;background:#ffffff35;border:0;width:235px;height:3px;margin:24px auto}#arrival progress::-webkit-progress-bar{background:#ffffff14}#arrival progress::-webkit-progress-value{background:#ffe9be}#arrival progress::-moz-progress-bar{background:#ffe9be}@keyframes breathe{to{opacity:.7}}</style>
-  <script type="module" crossorigin src="./assets/index-DMRJ8ooI.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C1Sh1BU8.css">
+  <style>body{background:#1e373b;margin:0;overflow:hidden}#arrival{z-index:2;letter-spacing:.3em;color:#ffe4ac;text-align:center;background:linear-gradient(#0c141b6e,#0a141be6),url(art/valley/skyline.webp) 54%/cover,#182127;place-content:center;font:20px Songti TC,serif;display:grid;position:fixed;inset:0}#arrival h1{text-shadow:0 3px 12px #080b10;margin:0 0 24px;font-size:40px;font-weight:500;animation:1.2s ease-in-out infinite alternate breathe}#arrival[hidden],.load-meter[hidden]{display:none}.load-meter{letter-spacing:.12em;color:#fff0ce;text-shadow:0 1px 4px #000;width:min(290px,70vw);margin:6px auto}.load-meter .readout{justify-content:space-between;align-items:baseline;gap:8px;font:500 15px Songti TC,Noto Serif TC,serif;display:flex}.load-value{color:#f2d398;font-variant-numeric:tabular-nums;letter-spacing:.04em;font:500 14px system-ui,sans-serif}.load-track{background:#ffe7af33;height:4px;margin-top:13px;display:block;position:relative;overflow:hidden;box-shadow:0 0 0 1px #130c098f}.load-meter progress{appearance:none;background:0 0;border:0;width:100%;height:100%;display:block}.load-meter progress::-webkit-progress-bar{background:0 0}.load-meter progress::-webkit-progress-value{background:linear-gradient(90deg,#b78848,#ffeaad)}.load-meter progress::-moz-progress-bar{background:#ffe9be}.load-track:after{content:"";background:linear-gradient(90deg,#0000,#fff5d6af,#0000);animation:1.32s linear infinite load-glint;position:absolute;inset:0}@keyframes load-glint{0%{transform:translate(-100%)}to{transform:translate(100%)}}@media (prefers-reduced-motion:reduce){.load-track:after,#arrival h1{animation:none}}@keyframes breathe{to{opacity:.7}}</style>
+  <script type="module" crossorigin src="./assets/index-YY6TOwxi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-sQt44XBZ.css">
 <meta property="og:title" content="貓哥傳奇">
   <meta property="og:description" content="選擇人類埃爾或獸人卡斯，從風鈴村或灰牙寨出發。在新手獵場練功，穿越沙漠、冰原和叢林，與朋友挑戰巨魔王。">
   <meta property="og:image" content="https://cs1086.github.io/windbell-village/preview.jpg">
 </head>
 <body>
-  <div id="arrival" role="status"><h1>貓哥傳奇</h1>踏入邊境<progress value="0" max="1" aria-label="載入進度"></progress></div>
+  <div id="arrival">
+    <h1>貓哥傳奇</h1>
+    <div class="load-meter">
+      <div class="readout"><span class="load-step" role="status">開啟遊戲</span><span class="load-value" aria-hidden="true">0%</span></div>
+      <div class="load-track"><progress value="0" max="100" aria-label="載入進度"></progress></div>
+    </div>
+    <button type="button" hidden>重新載入</button>
+  </div>
   <canvas id="game"></canvas>
 </body></html>

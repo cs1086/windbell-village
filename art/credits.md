@@ -1,21 +1,29 @@
-# 《貓哥傳奇》風鈴村人物和戶外照明
+# 《貓哥傳奇》兩族人物和戶外照明
 
-## 人物資料
+## 人物模組
 
-基礎人體、髮型、服飾、眨眼姿態及移動動畫取自 Kasper Olesen 的 [CharacterCreator 輸出資料](https://github.com/kblood/CharacterCreator/tree/e41b9b4368fe923ea2d83e4e635b898ce233d815/output)。[作者的授權說明](https://github.com/kblood/CharacterCreator/blob/master/LICENSE-NOTES.md#generated-files-owner-decision-2026-10-03)將本專案所用的 MakeHuman 系統素材和作者自製動畫列為 CC0 1.0。遊戲只使用這批資料，沒有打包該專案的外掛程式碼。
+創角預覽、玩家、單機的敵族斥候、連線旅人和兩座城鎮的八位任務人物都由 `src/human.js` 載入。角色檔案與貼圖隨網站提供。怪物使用各物種的專用骨架。
 
-將下列輸入檔放入同一目錄，再執行 `python3 scripts/bake-people.py /path/to/output`，即可重建 `public/art/people/` 下的 12 個 GLB。遊戲執行時無須 Python 或外部模型服務。
+- `src/character-module/` 由 character-module 移植，保留臉部雕塑位移、膚色映射、眼皮、虹膜、下顎、嘴型和髮束動畫。沿用遊戲的 Three.js、座標系與骨架。素材說明和 Three.js 授權隨網站放在 `art/people/SOURCES.md` 和 `art/people/js/3d/THREE-LICENSE.txt`。
+- `src/portrait.js` 依遊戲原有的種族、性別和專精決定外觀。`src/groom.js` 製作瀏海、後髮、編辮、法師額飾、祭司日輪和獵鷹羽飾。`src/hero-heritage.js` 在卡斯臉型加上尖耳、顴骨、戰紋與隨下顎移動的獠牙。
+- `src/npc.js` 依委託編號選擇村民外觀。靠近村民按 F，說話者會依文字長度和語氣做表情、動嘴，聽者以視線回應。這是文字驅動的演出，沒有另外錄製配音。關閉視窗或離開交談範圍會停止演出。
+- `src/adventurer.js` 沿用移動、跑步和閃避混合。`src/combat-pose.js` 解算持劍、握盾、拉弓和施法姿勢。`src/hero-arms.js` 與 `src/traveler-gear.js` 裝配武器、防具、披肩和皮革配件。角色共用基礎模型與貼圖，各自擁有骨架、材質實例、表情權重和動作時間。切換預覽或玩家離線時會釋放該角色的資源。
+- `porcelain.webp` 下載失敗時人物會沿用模型膚色，建立下一名角色時會重試。主角的必要模型若無法讀取，遊戲會改用舊版備援角色。
+
+## 基礎模型
+
+基礎人體、髮型、服飾、眨眼姿態及移動動畫取自 Kasper Olesen 的 [CharacterCreator 輸出資料](https://github.com/kblood/CharacterCreator/tree/e41b9b4368fe923ea2d83e4e635b898ce233d815/output)。[作者的授權說明](https://github.com/kblood/CharacterCreator/blob/master/LICENSE-NOTES.md#generated-files-owner-decision-2026-10-03)將本專案所用的 MakeHuman 系統素材和作者自製動畫列為 CC0 1.0。遊戲沒有打包該專案的外掛程式碼。
+
+將下列輸入檔放入同一目錄，再執行 `python3 scripts/bake-people.py /path/to/output`，可重建 `public/art/people/` 下的 12 個基礎 GLB。臉部位移資料依賴既有頂點順序，換模型前請保留原檔並核對拓撲。遊戲執行時無須 Python 或外部模型服務。
 
 | 輸入 | 用途 |
 | --- | --- |
 | `base_body.glb`、`base_body_anim.glb`、`base_body.joints.json` | 身體遮罩、男女體型、臉部表情、53 個骨架關節、站立及步行奔跑動作 |
-| `hair_short02.glb`、`hair_short04.glb`、`hair_braid01.glb` | 主角與村民髮型 |
+| `hair_short02.glb`、`hair_short04.glb`、`hair_braid01.glb` | 舊版髮型資料，現役角色改用動態髮束 |
 | `clothing_trenchcoat.glb`、`clothing_shirt.glb`、`clothing_jeans.glb` | 外套、襯衣、長褲及外套內層 |
 | `clothing_boots.glb`、`clothing_dress.glb` | 兩種體型的靴子和村民洋裝 |
 
-轉檔時套用臉部與體型參數，調整外套開衩和長度，去掉衣物下方被遮蔽的三角面，重算關節的綁定姿態。只保留移動與待機片段，以及左右眼一起閉合的表情。遊戲在 `src/human.js` 共用頂點與圖像，每名人物有各自的骨架和動作時間。四名村民以兩套人體為基礎，另外調整臉型、服裝、配件、身高及動作。
-
-`src/adventurer.js` 依移動速度混合動作，再套用揮砍、閃避和手腕角度。`src/groom.js` 在髮型上加上髮束。`src/traveler-gear.js` 製作頸巾、肩背帶、腰包、黃銅扣、劍鞘及鋼劍。網站圖示 `traveler.webp` 取自遊戲人物實拍。當主角模型無法載入時，遊戲使用舊版角色作為備援。
+轉檔時套用臉部與體型參數，調整外套開衩和長度，去掉衣物下方被遮蔽的三角面，重算關節的綁定姿態。只保留移動與待機片段，以及左右眼一起閉合的表情。人物模組會在載入時加入其他表情。網站圖示 `traveler.webp` 取自遊戲人物實拍。
 
 ## 材質與光線
 
